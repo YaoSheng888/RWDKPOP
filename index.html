@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-POP 璀璨女團殿堂 | aespa, IVE, BABYMONSTER, TWICE, i-dle</title>
+    <title>K-POP 璀璨女團殿堂 | aespa, IVE, BABYMONSTER, TWICE, i-dle, ITZY</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts: Noto Sans TC 與 Outfit -->
@@ -99,6 +99,7 @@
                 <button onclick="openModalById('babymonster')" class="hover:text-red-400 transition-colors">BABYMONSTER</button>
                 <button onclick="openModalById('twice')" class="hover:text-amber-400 transition-colors">TWICE</button>
                 <button onclick="openModalById('idle')" class="hover:text-purple-400 transition-colors">i-dle</button>
+                <button onclick="openModalById('itzy')" class="hover:text-emerald-400 transition-colors">ITZY</button>
             </nav>
 
             <!-- 音效開關按鈕 -->
@@ -122,7 +123,7 @@
             </span>
         </h1>
         <p class="max-w-2xl mx-auto text-zinc-400 text-base sm:text-lg leading-relaxed mb-10">
-            從元宇宙鐵味先鋒 <strong class="text-zinc-200">aespa</strong>、自信優雅的 <strong class="text-zinc-200">IVE</strong>、怪物新人 <strong class="text-zinc-200">BABYMONSTER</strong>、國民天團 <strong class="text-zinc-200">TWICE</strong> 到自我製作女王 <strong class="text-zinc-200">i-dle</strong>，探索她們的音樂世界與魅力。
+            從元宇宙鐵味先鋒 <strong class="text-zinc-200">aespa</strong>、自信優雅的 <strong class="text-zinc-200">IVE</strong>、怪物新人 <strong class="text-zinc-200">BABYMONSTER</strong>、國民天團 <strong class="text-zinc-200">TWICE</strong>、自我製作女王 <strong class="text-zinc-200">i-dle</strong> 到舞台勁舞女王 <strong class="text-zinc-200">ITZY</strong>，探索她們的音樂世界與魅力。
         </p>
 
         <!-- 篩選與搜尋控制列 -->
@@ -130,7 +131,7 @@
             <!-- 世代/風格篩選標籤 -->
             <div class="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto" id="filterTabs">
                 <button data-filter="ALL" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-zinc-950 transition-all">
-                    全部 (5)
+                    全部 (6)
                 </button>
                 <button data-filter="3RD" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
                     三代傳奇
@@ -189,7 +190,7 @@
         <div class="max-w-7xl mx-auto">
             <p class="font-display font-bold text-lg text-white mb-2">K-POP QUEENS ARCHIVE</p>
             <p class="text-zinc-500 text-xs sm:text-sm">
-                收錄女團：aespa · IVE · BABYMONSTER · TWICE · i-dle
+                收錄女團：aespa · IVE · BABYMONSTER · TWICE · i-dle · ITZY
             </p>
         </div>
     </footer>
@@ -197,7 +198,7 @@
     <script>
         /**
          * K-POP 女團核心資料庫
-         * 包含五組女團的詳細資料、代表色、成員名單、代表作品與應援資訊
+         * 包含六組女團的詳細資料、代表色、成員名單、代表作品與應援資訊
          */
         const kpopGroups = [
             {
@@ -214,7 +215,9 @@
                 accentColor: 'text-cyan-400',
                 borderColor: 'border-cyan-500/40',
                 badgeBg: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-                bannerUrl: 'https://placehold.co/800x450/0e172a/38bdf8?text=aespa+%7C+SYNK+HYPER+LINE',
+                bannerUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_01.jpg?width=1280',
+                fallbackUrl: 'https://placehold.co/800x450/0e172a/38bdf8?text=aespa+%7C+SYNK+HYPER+LINE',
+                photoCaption: 'aespa 團體舞台合照 (由左至右：GISELLE · WINTER · KARINA · NINGNING)',
                 description: 'aespa 結合「Avatar X Experience」與「aspect」雙重含義，以獨特的世界觀「KWANGYA（曠野）」與極具實驗性的金屬電子曲風（俗稱「鐵味」）席捲全球，連續多首單曲達成 PAK 紀錄。',
                 members: [
                     { name: 'KARINA', role: '隊長、主舞、領饒舌、門面', nationality: '韓國' },
@@ -244,7 +247,9 @@
                 accentColor: 'text-rose-400',
                 borderColor: 'border-rose-500/40',
                 badgeBg: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-                bannerUrl: 'https://placehold.co/800x450/2a0e18/fb7185?text=IVE+%7C+SHOW+WHAT+I+HAVE',
+                bannerUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ive_at_the_40th_Golden_Disc_Awards,_January_10,_2026_(2).png?width=1280',
+                fallbackUrl: 'https://placehold.co/800x450/2a0e18/fb7185?text=IVE+%7C+SHOW+WHAT+I+HAVE',
+                photoCaption: 'IVE 六人完整體合照 (由左至右：REI · 秋天 · 張員瑛 · 安兪真 · 李瑞 · LIZ)',
                 description: '團名寓意「I HAVE」，象徵將所擁有的全部以堂堂正正的姿態展現給大眾。自出道曲〈ELEVEN〉起便橫掃各大音樂節目一位與大賞，成為「小學生統領」與全球流行指標。',
                 members: [
                     { name: '安兪真 (YUJIN)', role: '隊長、領唱、領舞', nationality: '韓國' },
@@ -276,7 +281,9 @@
                 accentColor: 'text-red-400',
                 borderColor: 'border-red-500/40',
                 badgeBg: 'bg-red-500/15 text-red-300 border-red-500/30',
-                bannerUrl: 'https://placehold.co/800x450/1f0909/f87171?text=BABYMONSTER+%7C+DRIP',
+                bannerUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Babymonster_at_Incheon_Airport.jpg?width=1280',
+                fallbackUrl: 'https://placehold.co/800x450/1f0909/f87171?text=BABYMONSTER+%7C+DRIP',
+                photoCaption: 'BABYMONSTER 成員團體合照 (RUKA · PHARITA · ASA · AHYEON · RAMI · RORA · CHIQUITA)',
                 description: 'YG 娛樂睽違七年推出的七人跨國女子組合，每位成員皆具備主唱、饒舌與舞蹈的頂尖「全能 Ace」實力，以震撼的現場手麥（Hand-mic）Live 唱功在五代女團中脫穎而出。',
                 members: [
                     { name: 'RUKA', role: '主舞、主饒舌', nationality: '日本' },
@@ -309,7 +316,9 @@
                 accentColor: 'text-amber-400',
                 borderColor: 'border-amber-500/40',
                 badgeBg: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-                bannerUrl: 'https://placehold.co/800x450/29170a/fbbf24?text=TWICE+%7C+ONE+IN+A+MILLION',
+                bannerUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Twice_in_Seattle.jpg?width=1280',
+                fallbackUrl: 'https://placehold.co/800x450/29170a/fbbf24?text=TWICE+%7C+ONE+IN+A+MILLION',
+                photoCaption: 'TWICE 九人九色完整體合照 (彩瑛 · MOMO · 多賢 · 子瑜 · SANA · 志效 · MINA · 娜璉 · 定延)',
                 description: '九人九色的「ONE IN A MILLION」頂級女團！從早期元氣滿滿的「Color Pop」國民曲風，蛻變為兼具成熟魅力與全球體育場巡演號召力的 K-POP 歷史級女團，續約後更展現深厚團魂。',
                 members: [
                     { name: '娜璉 (NAYEON)', role: '領唱、領舞、中心', nationality: '韓國' },
@@ -344,7 +353,9 @@
                 accentColor: 'text-purple-400',
                 borderColor: 'border-purple-500/40',
                 badgeBg: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-                bannerUrl: 'https://placehold.co/800x450/1e0b2b/c084fc?text=i-dle+%7C+SELF-PRODUCING+QUEENS',
+                bannerUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/I-dle_at_Love_Your_W_on_October_15,_2025.png?width=1280',
+                fallbackUrl: 'https://placehold.co/800x450/1e0b2b/c084fc?text=i-dle+%7C+SELF-PRODUCING+QUEENS',
+                photoCaption: 'i-dle 五位成員完整體合照 (由左至右：MINNIE · 薇娟 · 小娟 · 雨琦 · 舒華)',
                 description: '在續約後以全新品牌姿態「i-dle」再度進化的全能自製女團（原團名 (G)I-DLE）。由隊長田小娟領軍詞曲創作與製作，成員們皆具備鮮明音色與創作才華，每首作品都充滿大膽前衛的女性力量。',
                 members: [
                     { name: '薇娟 (MIYEON)', role: '主唱、門面', nationality: '韓國' },
@@ -360,6 +371,39 @@
                     { title: 'Super Lady', year: '2024', note: '氣勢磅礴的女皇加冕舞台曲目' }
                 ],
                 chordNotes: ['A4', 'C5', 'E5', 'G5']
+            },
+            {
+                id: 'itzy',
+                name: 'ITZY',
+                koreanName: '있지',
+                generation: '4TH',
+                genLabel: '四代勁舞女王',
+                agency: 'JYP Entertainment',
+                debutDate: '2019年02月12日',
+                fandom: 'MIDZY (믿지)',
+                tagline: '「你們想要的一切我們都有」舞台表演教科書',
+                themeGradient: 'from-emerald-400 via-teal-500 to-cyan-600',
+                accentColor: 'text-emerald-400',
+                borderColor: 'border-emerald-500/40',
+                badgeBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                bannerUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/251110_ITZY.png?width=1280',
+                fallbackUrl: 'https://placehold.co/800x450/06241c/34d399?text=ITZY+%7C+ALL+IN+US',
+                photoCaption: 'ITZY 五人完整體合照 (由左至右：禮志 · Lia · 留真 · 彩領 · 有娜)',
+                description: 'JYP 娛樂推出的五人女子組合，團名寓意「你們想要的一切我們都有（있지）」。以鮮明的「Teen Crush」自我認同風格與無懈可擊的高難度刀群舞實力著稱，出道僅 9 天即奪下音樂節目一位，被譽為「四代舞台表演教科書」。',
+                members: [
+                    { name: '禮志 (YEJI)', role: '隊長、主舞、領唱', nationality: '韓國' },
+                    { name: 'Lia', role: '主唱、副饒舌', nationality: '韓國' },
+                    { name: '留真 (RYUJIN)', role: '主饒舌、領舞、中心', nationality: '韓國' },
+                    { name: '彩領 (CHAERYEONG)', role: '主舞、副唱、副饒舌', nationality: '韓國' },
+                    { name: '有娜 (YUNA)', role: '領舞、領饒舌、門面、忙內', nationality: '韓國' }
+                ],
+                hitSongs: [
+                    { title: 'DALLA DALLA (달라달라)', year: '2019', note: '打破出道紀錄的現象級出道曲，宣告與眾不同的自信宣言' },
+                    { title: 'WANNABE', year: '2020', note: '「留真抖肩舞」風靡全球，傳遞做自己最棒的熱血神曲' },
+                    { title: 'LOCO', year: '2021', note: '融合拉丁與電子元素，展現瘋狂愛戀能量的代表作' },
+                    { title: 'UNTOUCHABLE', year: '2024', note: '結合強勁節奏與颯爽編舞，展現無可撼動的舞台氣場' }
+                ],
+                chordNotes: ['D4', 'F#4', 'A4', 'C#5']
             }
         ];
 
@@ -463,11 +507,12 @@
                     class="group cursor-pointer glass-panel rounded-3xl overflow-hidden hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-white/10 hover:${group.borderColor} flex flex-col justify-between">
                     <div>
                         <!-- 卡片頂部視覺橫幅 -->
-                        <div class="relative h-48 overflow-hidden bg-zinc-950">
-                            <img src="${group.bannerUrl}" alt="${group.name}" 
-                                onerror="this.src='https://placehold.co/800x450/18181b/ffffff?text=${encodeURIComponent(group.name)}'"
-                                class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/30 to-transparent"></div>
+                        <div class="relative h-56 overflow-hidden bg-zinc-950">
+                            <img src="${group.bannerUrl}" alt="${group.name} 成員團體照" 
+                                referrerpolicy="no-referrer"
+                                onerror="this.onerror=null; this.src='${group.fallbackUrl}';"
+                                class="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/20 to-transparent"></div>
                             
                             <!-- 左上世代標籤 -->
                             <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold border backdrop-blur-md ${group.badgeBg}">
@@ -539,11 +584,12 @@
 
             modalContent.innerHTML = `
                 <!-- 頂部封面與關閉按鈕 -->
-                <div class="relative h-56 sm:h-64 bg-gradient-to-r ${group.themeGradient} overflow-hidden">
-                    <img src="${group.bannerUrl}" alt="${group.name}" 
-                        onerror="this.style.display='none'"
-                        class="w-full h-full object-cover mix-blend-overlay opacity-60">
-                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/40 to-transparent"></div>
+                <div class="relative h-64 sm:h-80 bg-gradient-to-r ${group.themeGradient} overflow-hidden">
+                    <img src="${group.bannerUrl}" alt="${group.name} 成員團體照" 
+                        referrerpolicy="no-referrer"
+                        onerror="this.onerror=null; this.src='${group.fallbackUrl}';"
+                        class="w-full h-full object-cover object-top opacity-85">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/35 to-transparent"></div>
                     
                     <button onclick="closeModal()" aria-label="關閉視窗"
                         class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center transition-colors z-10">
@@ -567,6 +613,21 @@
 
                 <!-- 詳細內容主體 -->
                 <div class="p-6 sm:p-8 space-y-8">
+                    <!-- 成員團體合照完整展示框 -->
+                    <div class="rounded-2xl overflow-hidden bg-zinc-950/90 border border-white/10">
+                        <div class="relative aspect-video w-full overflow-hidden bg-zinc-900">
+                            <img id="modalGroupPhoto" src="${group.bannerUrl}" alt="${group.name} 成員團體照"
+                                referrerpolicy="no-referrer"
+                                onerror="this.onerror=null; this.src='${group.fallbackUrl}';"
+                                class="w-full h-full object-cover object-top">
+                        </div>
+                        <div class="p-3.5 sm:px-5 bg-white/[0.02] border-t border-white/10">
+                            <p class="text-xs text-zinc-400">
+                                <i class="fa-solid fa-camera mr-1.5 ${group.accentColor}"></i>${group.photoCaption}
+                            </p>
+                        </div>
+                    </div>
+
                     <!-- 基本檔案數據格 -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                         <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
