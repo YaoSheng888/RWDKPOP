@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-POP 璀璨女團殿堂 | aespa, IVE, BABYMONSTER, TWICE, i-dle</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Tone.js 用於互動音效 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Outfit"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#09090b',
+                        cardBg: '#121216',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂滾動條與微調漸層文字效果 */
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-glow {
+            text-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .animate-blob {
+            animation: pulse-slow 8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- 背景裝飾光暈 -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-blob"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-pink-600/20 rounded-full blur-[120px] animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-cyan-600/15 rounded-full blur-[120px] animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-500 to-cyan-400 flex items-center justify-center text-white font-display font-black text-lg shadow-lg group-hover:scale-105 transition-transform">
+                    K
+                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-zinc-200 to-zinc-400">
+                    K-POP <span class="text-pink-400">QUEENS</span>
+                </span>
+            </a>
+
+            <!-- 桌面版快速導覽 -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+                <button onclick="filterGroups('ALL')" class="hover:text-white transition-colors">全部女團</button>
+                <button onclick="openModalById('aespa')" class="hover:text-cyan-400 transition-colors">aespa</button>
+                <button onclick="openModalById('ive')" class="hover:text-rose-400 transition-colors">IVE</button>
+                <button onclick="openModalById('babymonster')" class="hover:text-red-400 transition-colors">BABYMONSTER</button>
+                <button onclick="openModalById('twice')" class="hover:text-amber-400 transition-colors">TWICE</button>
+                <button onclick="openModalById('idle')" class="hover:text-purple-400 transition-colors">i-dle</button>
+            </nav>
+
+            <!-- 音效開關按鈕 -->
+            <button id="soundToggleBtn" onclick="toggleAudio()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 transition-all">
+                <i id="soundIcon" class="fa-solid fa-volume-xmark text-zinc-400"></i>
+                <span id="soundText" class="hidden sm:inline">點擊開啟互動音效</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主視覺 Hero 區塊 -->
+    <section class="relative z-10 pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-pink-300 font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+            <span>次世代韓流女子天團全紀錄</span>
+        </div>
+        <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-6 leading-tight">
+            定義時代的<br class="sm:hidden">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-pink-500 to-amber-400 text-glow">
+                K-POP 璀璨女團
+            </span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-zinc-400 text-base sm:text-lg leading-relaxed mb-10">
+            從元宇宙鐵味先鋒 <strong class="text-zinc-200">aespa</strong>、自信優雅的 <strong class="text-zinc-200">IVE</strong>、怪物新人 <strong class="text-zinc-200">BABYMONSTER</strong>、國民天團 <strong class="text-zinc-200">TWICE</strong> 到自我製作女王 <strong class="text-zinc-200">i-dle</strong>，探索她們的音樂世界與魅力。
+        </p>
+
+        <!-- 篩選與搜尋控制列 -->
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 bg-zinc-900/80 p-3 rounded-2xl border border-white/10 backdrop-blur-md">
+            <!-- 世代/風格篩選標籤 -->
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto" id="filterTabs">
+                <button data-filter="ALL" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-zinc-950 transition-all">
+                    全部 (5)
+                </button>
+                <button data-filter="3RD" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    三代傳奇
+                </button>
+                <button data-filter="4TH" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    四代霸主
+                </button>
+                <button data-filter="5TH" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all">
+                    五代新星
+                </button>
+            </div>
+
+            <!-- 搜尋輸入框 -->
+            <div class="relative w-full sm:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                <input type="text" id="searchInput" placeholder="搜尋團名、成員或代表作..." 
+                    class="w-full pl-10 pr-4 py-2 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500 transition-colors">
+            </div>
+        </div>
+    </section>
+
+    <!-- 女團卡片網格容器 -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div id="groupsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- 卡片將透過 JavaScript 動態渲染 -->
+        </div>
+
+        <!-- 無搜尋結果提示 -->
+        <div id="emptyState" class="hidden text-center py-20 glass-panel rounded-3xl mt-6">
+            <i class="fa-solid fa-compact-disc fa-spin text-4xl text-zinc-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-zinc-300 mb-2">找不到符合條件的女團</h3>
+            <p class="text-zinc-500 text-sm mb-6">請嘗試其他關鍵字或重置篩選條件</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-sm font-bold transition-colors">
+                顯示所有女團
+            </button>
+        </div>
+    </main>
+
+    <!-- 女團詳細資料彈出視窗 (Modal) -->
+    <div id="groupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+        <div id="modalContent" class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-zinc-900 border border-white/15 rounded-3xl shadow-2xl transform scale-95 transition-transform duration-300">
+            <!-- Modal 內容由 JS 動態填入 -->
+        </div>
+    </div>
+
+    <!-- 底部提示通知 (取代 alert) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-zinc-800/95 border border-white/15 shadow-2xl backdrop-blur-md text-sm text-white">
+            <span id="toastIcon" class="text-pink-400"><i class="fa-solid fa-music"></i></span>
+            <span id="toastMessage">通知訊息</span>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="relative z-10 border-t border-white/10 bg-zinc-950/80 py-10 px-4 text-center">
+        <div class="max-w-7xl mx-auto">
+            <p class="font-display font-bold text-lg text-white mb-2">K-POP QUEENS ARCHIVE</p>
+            <p class="text-zinc-500 text-xs sm:text-sm">
+                收錄女團：aespa · IVE · BABYMONSTER · TWICE · i-dle
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * K-POP 女團核心資料庫
+         * 包含五組女團的詳細資料、代表色、成員名單、代表作品與應援資訊
+         */
+        const kpopGroups = [
+            {
+                id: 'aespa',
+                name: 'aespa',
+                koreanName: '에스파',
+                generation: '4TH',
+                genLabel: '四代女團',
+                agency: 'SM Entertainment',
+                debutDate: '2020年11月17日',
+                fandom: 'MY (마이)',
+                tagline: '穿梭現實與虛擬的「鐵味」元宇宙先鋒',
+                themeGradient: 'from-cyan-500 via-blue-600 to-purple-700',
+                accentColor: 'text-cyan-400',
+                borderColor: 'border-cyan-500/40',
+                badgeBg: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                bannerUrl: 'https://placehold.co/800x450/0e172a/38bdf8?text=aespa+%7C+SYNK+HYPER+LINE',
+                description: 'aespa 結合「Avatar X Experience」與「aspect」雙重含義，以獨特的世界觀「KWANGYA（曠野）」與極具實驗性的金屬電子曲風（俗稱「鐵味」）席捲全球，連續多首單曲達成 PAK 紀錄。',
+                members: [
+                    { name: 'KARINA', role: '隊長、主舞、領饒舌、門面', nationality: '韓國' },
+                    { name: 'GISELLE', role: '主饒舌、副唱', nationality: '日韓雙籍' },
+                    { name: 'WINTER', role: '主唱、領舞', nationality: '韓國' },
+                    { name: 'NINGNING', role: '主唱、忙內', nationality: '中國' }
+                ],
+                hitSongs: [
+                    { title: 'Supernova', year: '2024', note: '年度現象級神曲，完美融合復古電子與外星概念' },
+                    { title: 'Next Level', year: '2021', note: '掀起全民「ㄷ」字手勢舞風潮的代表作' },
+                    { title: 'Drama', year: '2023', note: '強烈鼓點與電影感視覺的暗黑魅力' },
+                    { title: 'Armageddon', year: '2024', note: '展現正宗 SM 鐵味美學的雙主打力作' }
+                ],
+                chordNotes: ['C4', 'Eb4', 'G4', 'Bb4']
+            },
+            {
+                id: 'ive',
+                name: 'IVE',
+                koreanName: '아이브',
+                generation: '4TH',
+                genLabel: '四代女團',
+                agency: 'STARSHIP Entertainment',
+                debutDate: '2021年12月01日',
+                fandom: 'DIVE (다이브)',
+                tagline: '「I HAVE」堂堂正正展現自我的優雅女神',
+                themeGradient: 'from-rose-500 via-pink-600 to-amber-500',
+                accentColor: 'text-rose-400',
+                borderColor: 'border-rose-500/40',
+                badgeBg: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                bannerUrl: 'https://placehold.co/800x450/2a0e18/fb7185?text=IVE+%7C+SHOW+WHAT+I+HAVE',
+                description: '團名寓意「I HAVE」，象徵將所擁有的全部以堂堂正正的姿態展現給大眾。自出道曲〈ELEVEN〉起便橫掃各大音樂節目一位與大賞，成為「小學生統領」與全球流行指標。',
+                members: [
+                    { name: '安兪真 (YUJIN)', role: '隊長、領唱、領舞', nationality: '韓國' },
+                    { name: '秋天 (GAEUL)', role: '主舞、領饒舌', nationality: '韓國' },
+                    { name: 'REI', role: '主饒舌、副唱', nationality: '日本' },
+                    { name: '張員瑛 (WONYOUNG)', role: '副唱、中心、門面', nationality: '韓國' },
+                    { name: 'LIZ', role: '主唱', nationality: '韓國' },
+                    { name: '李瑞 (LEESEO)', role: '副唱、忙內', nationality: '韓國' }
+                ],
+                hitSongs: [
+                    { title: 'LOVE DIVE', year: '2022', note: '獲得多項年度歌曲大賞的夢幻自戀美學經典' },
+                    { title: 'I AM', year: '2023', note: '高亢嗓音傳遞自信獨立的勵志神曲' },
+                    { title: 'After LIKE', year: '2022', note: '取樣經典迪斯可旋律，華麗璀璨的告白舞曲' },
+                    { title: 'HEYA (해야)', year: '2024', note: '結合韓國傳統水墨美學與強烈節奏的力作' }
+                ],
+                chordNotes: ['F4', 'A4', 'C5', 'E5']
+            },
+            {
+                id: 'babymonster',
+                name: 'BABYMONSTER',
+                koreanName: '베이비몬스터',
+                generation: '5TH',
+                genLabel: '五代女團',
+                agency: 'YG Entertainment',
+                debutDate: '2024年04月01日 (完全體)',
+                fandom: 'MONSTIEZ (몬스티즈)',
+                tagline: '全能實力派「怪物新人」制霸舞台',
+                themeGradient: 'from-red-600 via-zinc-800 to-red-900',
+                accentColor: 'text-red-400',
+                borderColor: 'border-red-500/40',
+                badgeBg: 'bg-red-500/15 text-red-300 border-red-500/30',
+                bannerUrl: 'https://placehold.co/800x450/1f0909/f87171?text=BABYMONSTER+%7C+DRIP',
+                description: 'YG 娛樂睽違七年推出的七人跨國女子組合，每位成員皆具備主唱、饒舌與舞蹈的頂尖「全能 Ace」實力，以震撼的現場手麥（Hand-mic）Live 唱功在五代女團中脫穎而出。',
+                members: [
+                    { name: 'RUKA', role: '主舞、主饒舌', nationality: '日本' },
+                    { name: 'PHARITA', role: '領唱', nationality: '泰國' },
+                    { name: 'ASA', role: '主饒舌、領舞', nationality: '日本' },
+                    { name: 'AHYEON', role: '主唱、領饒舌、中心', nationality: '韓國' },
+                    { name: 'RAMI', role: '主唱', nationality: '韓國' },
+                    { name: 'RORA', role: '領唱', nationality: '韓國' },
+                    { name: 'CHIQUITA', role: '副唱、領舞、忙內', nationality: '泰國' }
+                ],
+                hitSongs: [
+                    { title: 'SHEESH', year: '2024', note: '七人完全體正式出道曲，展現極具張力的暗黑嘻哈' },
+                    { title: 'DRIP', year: '2024', note: '首張正規專輯主打，節奏感十足且包含三段高音' },
+                    { title: 'BATTER UP', year: '2023', note: '充滿 YG 經典 Hip-Hop 基因的強勢先導單曲' },
+                    { title: 'FOREVER', year: '2024', note: '夏日清新合成器流行曲風，展現反轉魅力' }
+                ],
+                chordNotes: ['E4', 'G4', 'B4', 'D5']
+            },
+            {
+                id: 'twice',
+                name: 'TWICE',
+                koreanName: '트와이스',
+                generation: '3RD',
+                genLabel: '三代傳奇',
+                agency: 'JYP Entertainment',
+                debutDate: '2015年10月20日',
+                fandom: 'ONCE (원스)',
+                tagline: '「用耳朵感動一次，再用眼睛感動一次」國民天團',
+                themeGradient: 'from-amber-400 via-pink-500 to-fuchsia-600',
+                accentColor: 'text-amber-400',
+                borderColor: 'border-amber-500/40',
+                badgeBg: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                bannerUrl: 'https://placehold.co/800x450/29170a/fbbf24?text=TWICE+%7C+ONE+IN+A+MILLION',
+                description: '九人九色的「ONE IN A MILLION」頂級女團！從早期元氣滿滿的「Color Pop」國民曲風，蛻變為兼具成熟魅力與全球體育場巡演號召力的 K-POP 歷史級女團，續約後更展現深厚團魂。',
+                members: [
+                    { name: '娜璉 (NAYEON)', role: '領唱、領舞、中心', nationality: '韓國' },
+                    { name: '定延 (JEONGYEON)', role: '領唱', nationality: '韓國' },
+                    { name: 'MOMO', role: '主舞、副唱、副饒舌', nationality: '日本' },
+                    { name: 'SANA', role: '副唱', nationality: '日本' },
+                    { name: '志效 (JIHYO)', role: '隊長、主唱', nationality: '韓國' },
+                    { name: 'MINA', role: '主舞、副唱', nationality: '日本' },
+                    { name: '多賢 (DAHYUN)', role: '領饒舌、副唱', nationality: '韓國' },
+                    { name: '彩瑛 (CHAEYOUNG)', role: '主饒舌、副唱', nationality: '韓國' },
+                    { name: '子瑜 (TZUYU)', role: '領舞、副唱、門面、忙內', nationality: '台灣' }
+                ],
+                hitSongs: [
+                    { title: 'CHEER UP', year: '2016', note: '「Shy Shy Shy」風靡全亞洲的國民級代表作' },
+                    { title: 'TT', year: '2016', note: '席捲韓日兩地的現象級洗腦舞曲' },
+                    { title: 'FANCY', year: '2019', note: '開啟 TWICE 華麗概念轉型的重要里程碑' },
+                    { title: 'Feel Special', year: '2019', note: '由 J.Y. Park 為成員量身打造的溫暖感人神曲' }
+                ],
+                chordNotes: ['G4', 'B4', 'D5', 'F#5']
+            },
+            {
+                id: 'idle',
+                name: 'i-dle',
+                koreanName: '아이들',
+                generation: '4TH',
+                genLabel: '四代女王',
+                agency: 'CUBE Entertainment',
+                debutDate: '2018年05月02日',
+                fandom: 'NEVERLAND (네버랜드)',
+                tagline: '打破框架與偏見的自製概念女皇',
+                themeGradient: 'from-purple-600 via-fuchsia-600 to-rose-600',
+                accentColor: 'text-purple-400',
+                borderColor: 'border-purple-500/40',
+                badgeBg: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+                bannerUrl: 'https://placehold.co/800x450/1e0b2b/c084fc?text=i-dle+%7C+SELF-PRODUCING+QUEENS',
+                description: '在續約後以全新品牌姿態「i-dle」再度進化的全能自製女團（原團名 (G)I-DLE）。由隊長田小娟領軍詞曲創作與製作，成員們皆具備鮮明音色與創作才華，每首作品都充滿大膽前衛的女性力量。',
+                members: [
+                    { name: '薇娟 (MIYEON)', role: '主唱、門面', nationality: '韓國' },
+                    { name: 'MINNIE', role: '主唱', nationality: '泰國' },
+                    { name: '小娟 (SOYEON)', role: '隊長、主饒舌、製作人', nationality: '韓國' },
+                    { name: '雨琦 (YUQI)', role: '領唱、領舞', nationality: '中國' },
+                    { name: '舒華 (SHUHUA)', role: '副唱、門面、忙內', nationality: '台灣' }
+                ],
+                hitSongs: [
+                    { title: 'TOMBOY', year: '2022', note: '搖滾龐克風格橫掃榜單，宣告強勢回歸的巔峰之作' },
+                    { title: 'Queencard (퀸카)', year: '2023', note: '充滿自信幽默感的 Y2K 復古洗腦神曲' },
+                    { title: 'Nxde', year: '2022', note: '致敬瑪麗蓮夢露，探討真實自我的藝術概念作' },
+                    { title: 'Super Lady', year: '2024', note: '氣勢磅礴的女皇加冕舞台曲目' }
+                ],
+                chordNotes: ['A4', 'C5', 'E5', 'G5']
+            }
+        ];
+
+        // 狀態管理變數
+        let currentFilter = 'ALL';
+        let searchQuery = '';
+        let audioEnabled = false;
+        let synth = null;
+
+        /**
+         * 初始化 Tone.js 合成器，提供優雅的互動音效
+         */
+        async function toggleAudio() {
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+
+            if (!audioEnabled) {
+                try {
+                    await Tone.start();
+                    if (!synth) {
+                        synth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1.2 }
+                        }).toDestination();
+                        synth.volume.value = -10;
+                    }
+                    audioEnabled = true;
+                    icon.className = 'fa-solid fa-volume-high text-pink-400';
+                    text.textContent = '互動音效已開啟';
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n');
+                    showToast('已開啟網站互動和弦音效');
+                } catch (err) {
+                    console.error('音效啟動失敗:', err);
+                }
+            } else {
+                audioEnabled = false;
+                icon.className = 'fa-solid fa-volume-xmark text-zinc-400';
+                text.textContent = '點擊開啟互動音效';
+                showToast('已關閉互動音效');
+            }
+        }
+
+        /**
+         * 播放女團專屬代表和弦音效
+         */
+        function playGroupChord(notes, songTitle) {
+            if (audioEnabled && synth) {
+                synth.triggerAttackRelease(notes, '4n');
+            }
+            if (songTitle) {
+                showToast(`正在感受《${songTitle}》的旋律氛圍！${!audioEnabled ? '（開啟右上角音效可聆聽專屬和弦）' : ''}`);
+            }
+        }
+
+        /**
+         * 顯示非侵入式提示訊息 (Toast)
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        /**
+         * 渲染女團卡片網格
+         */
+        function renderGroups() {
+            const grid = document.getElementById('groupsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const query = searchQuery.toLowerCase().trim();
+
+            const filtered = kpopGroups.filter(group => {
+                const matchGen = currentFilter === 'ALL' || group.generation === currentFilter;
+                if (!matchGen) return false;
+                if (!query) return true;
+
+                // 搜尋比對：團名、韓文名、公司、成員名稱、代表歌曲
+                const inName = group.name.toLowerCase().includes(query) || group.koreanName.includes(query);
+                const inAgency = group.agency.toLowerCase().includes(query);
+                const inMembers = group.members.some(m => m.name.toLowerCase().includes(query));
+                const inSongs = group.hitSongs.some(s => s.title.toLowerCase().includes(query));
+                return inName || inAgency || inMembers || inSongs;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(group => `
+                <article onclick="openModalById('${group.id}')" 
+                    class="group cursor-pointer glass-panel rounded-3xl overflow-hidden hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-white/10 hover:${group.borderColor} flex flex-col justify-between">
+                    <div>
+                        <!-- 卡片頂部視覺橫幅 -->
+                        <div class="relative h-48 overflow-hidden bg-zinc-950">
+                            <img src="${group.bannerUrl}" alt="${group.name}" 
+                                onerror="this.src='https://placehold.co/800x450/18181b/ffffff?text=${encodeURIComponent(group.name)}'"
+                                class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/30 to-transparent"></div>
+                            
+                            <!-- 左上世代標籤 -->
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold border backdrop-blur-md ${group.badgeBg}">
+                                ${group.genLabel}
+                            </span>
+
+                            <!-- 右上成員人數 -->
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-medium bg-black/60 text-zinc-300 border border-white/10 backdrop-blur-md">
+                                <i class="fa-solid fa-users mr-1 text-zinc-400"></i> ${group.members.length} 人
+                            </span>
+
+                            <!-- 底部團名標題 -->
+                            <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between">
+                                <div>
+                                    <p class="text-xs font-medium text-zinc-400 tracking-wider">${group.koreanName}</p>
+                                    <h2 class="font-display font-black text-3xl text-white tracking-tight">${group.name}</h2>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-zinc-950 transition-colors">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片內容區 -->
+                        <div class="p-6">
+                            <p class="text-sm font-bold ${group.accentColor} mb-2">
+                                ${group.tagline}
+                            </p>
+                            <p class="text-zinc-400 text-sm line-clamp-3 leading-relaxed mb-5">
+                                ${group.description}
+                            </p>
+
+                            <!-- 代表單曲標籤 -->
+                            <div class="mb-4">
+                                <p class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">代表熱門單曲</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${group.hitSongs.slice(0, 3).map(song => `
+                                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-300">
+                                            ♪ ${song.title}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 卡片底部資訊列 -->
+                    <div class="px-6 py-4 border-t border-white/5 bg-white/[0.02] flex items-center justify-between text-xs text-zinc-400">
+                        <span><i class="fa-solid fa-building mr-1.5 text-zinc-500"></i>${group.agency.replace(' Entertainment', '')}</span>
+                        <span class="font-medium text-zinc-300 group-hover:underline">查看完整成員與檔案 →</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * 開啟女團詳細介紹 Modal
+         */
+        function openModalById(groupId) {
+            const group = kpopGroups.find(g => g.id === groupId);
+            if (!group) return;
+
+            if (audioEnabled && synth) {
+                synth.triggerAttackRelease(group.chordNotes, '8n');
+            }
+
+            const modal = document.getElementById('groupModal');
+            const modalContent = document.getElementById('modalContent');
+
+            modalContent.innerHTML = `
+                <!-- 頂部封面與關閉按鈕 -->
+                <div class="relative h-56 sm:h-64 bg-gradient-to-r ${group.themeGradient} overflow-hidden">
+                    <img src="${group.bannerUrl}" alt="${group.name}" 
+                        onerror="this.style.display='none'"
+                        class="w-full h-full object-cover mix-blend-overlay opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/40 to-transparent"></div>
+                    
+                    <button onclick="closeModal()" aria-label="關閉視窗"
+                        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center transition-colors z-10">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+
+                    <div class="absolute bottom-6 left-6 sm:left-8 right-6">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                                ${group.genLabel}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-black/60 text-zinc-300 border border-white/10 backdrop-blur-md">
+                                粉絲名：${group.fandom}
+                            </span>
+                        </div>
+                        <h2 class="font-display font-black text-4xl sm:text-5xl text-white tracking-tight">
+                            ${group.name} <span class="text-xl sm:text-2xl font-normal text-zinc-300 ml-2">${group.koreanName}</span>
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- 詳細內容主體 -->
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- 基本檔案數據格 -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xs text-zinc-500 mb-1">所屬經紀公司</p>
+                            <p class="text-sm font-bold text-zinc-200">${group.agency}</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xs text-zinc-500 mb-1">出道日期</p>
+                            <p class="text-sm font-bold text-zinc-200">${group.debutDate}</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xs text-zinc-500 mb-1">官方粉絲名</p>
+                            <p class="text-sm font-bold ${group.accentColor}">${group.fandom}</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <p class="text-xs text-zinc-500 mb-1">成員人數</p>
+                            <p class="text-sm font-bold text-zinc-200">${group.members.length} 位成員</p>
+                        </div>
+                    </div>
+
+                    <!-- 團體介紹 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles ${group.accentColor}"></i> 團體特色與概念
+                        </h3>
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed bg-white/[0.03] p-4 rounded-2xl border border-white/5">
+                            ${group.description}
+                        </p>
+                    </div>
+
+                    <!-- 成員陣容列表 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card ${group.accentColor}"></i> 成員名單與擔當
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                            ${group.members.map(member => `
+                                <div class="p-3.5 rounded-2xl bg-zinc-950/80 border border-white/10 hover:border-white/25 transition-colors flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="font-bold text-white text-base">${member.name}</span>
+                                        <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 text-zinc-300">${member.nationality}</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-400">${member.role}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 必聽代表曲目 -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-compact-disc ${group.accentColor}"></i> 必聽代表曲目
+                            </h3>
+                            <span class="text-xs text-zinc-500">點擊曲目可觸發和弦互動</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${group.hitSongs.map((song, idx) => `
+                                <div onclick="playGroupChord(${JSON.stringify(group.chordNotes).replace(/"/g, '&quot;')}, '${song.title}')"
+                                    class="cursor-pointer group/song p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between gap-4 transition-all">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center font-display font-bold text-sm ${group.accentColor} group-hover/song:scale-110 transition-transform">
+                                            0${idx + 1}
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="font-bold text-white text-sm sm:text-base">${song.title}</h4>
+                                                <span class="text-xs text-zinc-500">(${song.year})</span>
+                                            </div>
+                                            <p class="text-xs text-zinc-400 mt-0.5">${song.note}</p>
+                                        </div>
+                                    </div>
+                                    <button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-300 group-hover/song:bg-pink-500 group-hover/song:text-white transition-colors shrink-0">
+                                        <i class="fa-solid fa-play text-xs"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * 關閉詳細資料視窗
+         */
+        function closeModal() {
+            const modal = document.getElementById('groupModal');
+            const modalContent = document.getElementById('modalContent');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        /**
+         * 切換篩選條件
+         */
+        function filterGroups(gen) {
+            currentFilter = gen;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === gen) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-zinc-950 transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all';
+                }
+            });
+            renderGroups();
+        }
+
+        /**
+         * 重置所有搜尋與篩選
+         */
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            filterGroups('ALL');
+        }
+
+        // 事件監聽器初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGroups();
+
+            // 篩選按鈕點擊事件
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => filterGroups(btn.dataset.filter));
+            });
+
+            // 搜尋框即時篩選
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderGroups();
+            });
+
+            // 點擊 Modal 外部遮罩關閉
+            document.getElementById('groupModal').addEventListener('click', (e) => {
+                if (e.target.id === 'groupModal') {
+                    closeModal();
+                }
+            });
+
+            // 按下 ESC 鍵關閉 Modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
